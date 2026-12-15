@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adrenal Cocktails Postcards</title>
+<!--
+  Two 6×4 in postcards (front: why minerals matter, back: the recipes).
+  Each page is the trim size plus a 0.125 in bleed on every side, so the PDF
+  goes straight to the printer; keep text inside the 0.25 in safe margin.
+  Palette and type follow src/app/globals.css.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --surface: #fffdf7;
+    --ink: #21281f;
+    --muted: #5d6155;
+    --forest: #2c4a34;
+    --forest-deep: #1e3524;
+    --forest-tint: #dfe7d9;
+    --marigold: #e8a317;
+    --marigold-soft: #f7e3b0;
+    --sans: "Nunito Sans", Arial, sans-serif;
+    --serif: "Playfair Display", Georgia, serif;
+    --script: "Great Vibes", cursive;
+    --bleed: 0.125in;
+    --safe: calc(var(--bleed) + 0.3in);
+  }
+
+  @page { size: 6.25in 4.25in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #c9c3b6; font-family: var(--sans); color: var(--ink); }
+
+  .card {
+    position: relative;
+    width: 6.25in;
+    height: 4.25in;
+    padding: var(--safe);
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+  }
+  @media screen { .card { margin: 0.4in auto; box-shadow: 0 6px 24px rgb(0 0 0 / 0.18); } }
+
+  /* Same film grain as the site: pulls the flat color into something printed */
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+
+  .eyebrow {
+    font-size: 6.5pt;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .wordmark { font-family: var(--script); line-height: 1; }
+
+  /* ── Front: why minerals matter ─────────────────────────────────────── */
+  .front { background: var(--bg); }
+  .front::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: calc(var(--bleed) + 0.09in);
+    background: var(--marigold);
+  }
+  .front .eyebrow { color: var(--forest); margin-bottom: 0.08in; }
+  .front h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 19pt;
+    line-height: 1.12;
+    color: var(--forest-deep);
+    max-width: 4.6in;
+  }
+  .front h1 em { font-style: italic; color: var(--forest); background: linear-gradient(transparent 62%, var(--marigold-soft) 62%); }
+  .front .grid {
+    display: grid;
+    grid-template-columns: 1fr 2.05in;
+    gap: 0.25in;
+    margin-top: 0.16in;
+    flex: 1;
+  }
+  .front p { font-size: 8.4pt; line-height: 1.55; }
+  .front .closing {
+    margin-top: 0.12in;
+    padding-left: 0.1in;
+    border-left: 2px solid var(--marigold);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 9pt;
+    line-height: 1.4;
+    color: var(--forest-deep);
+  }
+  .panel {
+    background: var(--forest-tint);
+    border-radius: 4px;
+    padding: 0.14in 0.16in;
+    align-self: start;
+  }
+  .panel h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 11pt;
+    color: var(--forest-deep);
+    margin-bottom: 0.06in;
+  }
+  .panel ul { list-style: none; }
+  .panel li {
+    position: relative;
+    padding-left: 0.14in;
+    font-size: 7.8pt;
+    line-height: 1.35;
+    margin-bottom: 0.045in;
+  }
+  .panel li:last-child { margin-bottom: 0; }
+  .panel li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0.4em;
+    width: 0.055in; height: 0.055in;
+    border-radius: 50%;
+    background: var(--marigold);
+  }
+  .front footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    padding-top: 0.07in;
+  }
+  .front .wordmark { font-size: 17pt; color: var(--forest); }
+  .front footer span { font-size: 7.2pt; color: var(--muted); }
+  .front footer strong { color: var(--forest); font-weight: 700; }
+
+  /* ── Back: the recipes ──────────────────────────────────────────────── */
+  .back { background: var(--forest-deep); color: var(--bg); }
+  .back header { display: flex; align-items: flex-end; justify-content: space-between; }
+  .back .eyebrow { color: var(--marigold); margin-bottom: 0.05in; }
+  .back h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 21pt;
+    line-height: 1;
+    color: var(--bg);
+  }
+  .back h1 em { font-style: italic; color: var(--marigold-soft); }
+  .prep {
+    text-align: center;
+    border: 1px solid color-mix(in srgb, var(--marigold) 70%, transparent);
+    border-radius: 4px;
+    padding: 0.05in 0.12in;
+  }
+  .prep b { display: block; font-family: var(--serif); font-weight: 500; font-size: 13pt; line-height: 1.1; color: var(--marigold-soft); }
+  .prep span { font-size: 5.8pt; letter-spacing: 0.18em; text-transform: uppercase; color: var(--forest-tint); }
+  .rule { height: 1px; background: var(--marigold); opacity: 0.6; margin: 0.1in 0 0.12in; }
+
+  .recipes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.2in; margin-bottom: 0.14in; }
+  .recipe h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 11pt;
+    color: var(--bg);
+    margin-bottom: 0.05in;
+  }
+  .recipe .num { font-style: italic; font-size: 9pt; color: var(--marigold); margin-right: 0.04in; }
+  .recipe ul { list-style: none; }
+  .recipe li {
+    font-size: 7.4pt;
+    line-height: 1.5;
+    color: var(--forest-tint);
+    border-bottom: 1px dotted color-mix(in srgb, var(--forest-tint) 22%, transparent);
+  }
+  .recipe li b { font-weight: 700; color: var(--bg); }
+
+  .how {
+    display: grid;
+    grid-template-columns: 1.5in 1fr;
+    gap: 0.2in;
+    margin-top: auto;
+    background: color-mix(in srgb, var(--forest) 75%, var(--forest-deep));
+    border-radius: 4px;
+    padding: 0.11in 0.14in;
+  }
+  .how h3 { font-size: 6pt; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--marigold); margin-bottom: 0.03in; }
+  .how p { font-size: 7.4pt; line-height: 1.45; color: var(--bg); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.04in; margin-bottom: 0.05in; }
+  .chips span {
+    font-size: 6.8pt;
+    padding: 0.012in 0.07in;
+    border-radius: 999px;
+    background: var(--marigold-soft);
+    color: var(--forest-deep);
+    font-weight: 600;
+  }
+  .how .note { font-family: var(--serif); font-style: italic; font-size: 7.8pt; color: var(--forest-tint); }
+
+  .back footer { display: flex; align-items: center; justify-content: space-between; margin-top: 0.09in; }
+  .back .wordmark { font-size: 15pt; color: var(--marigold-soft); }
+  .social { display: flex; align-items: center; gap: 0.06in; font-size: 7.2pt; color: var(--forest-tint); }
+  .social svg { width: 0.13in; height: 0.13in; }
+  .social b { color: var(--bg); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- Front -->
+<section class="card front">
+  <p class="eyebrow">Why minerals matter</p>
+  <h1>Think of minerals as your body&rsquo;s <em>spark&nbsp;plugs.</em></h1>
+
+  <div class="grid">
+    <div>
+      <p>Adrenal cocktails provide key minerals and nutrients, including sodium, potassium, and vitamin C, that support electrolyte balance, hydration, and normal adrenal function. They can be a helpful way to replenish minerals, support energy, and provide nutrients involved in the body&rsquo;s stress response.</p>
+      <p class="closing">When your system is running on empty, replenishing minerals can help restore healthy function.</p>
+    </div>
+    <div class="panel">
+      <h2>Minerals</h2>
+      <ul>
+        <li>Improve muscle function</li>
+        <li>Support energy production and metabolism</li>
+        <li>Help regulate the body&rsquo;s stress response</li>
+        <li>Support healthy thyroid and hormone function</li>
+        <li>Support natural detoxification</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <span class="wordmark">Grace Brinton</span>
+    <span>Find more resources at <strong>gracebrinton.com</strong></span>
+  </footer>
+</section>
+
+<!-- Back -->
+<section class="card back">
+  <header>
+    <div>
+      <p class="eyebrow">Three ways to replenish</p>
+      <h1>Adrenal <em>Cocktails</em></h1>
+    </div>
+    <div class="prep"><b>5 min</b><span>Prep time</span></div>
+  </header>
+  <div class="rule"></div>
+
+  <div class="recipes">
+    <div class="recipe">
+      <h2><span class="num">01</span>The Classic</h2>
+      <ul>
+        <li><b>16 oz</b> water</li>
+        <li><b>4 oz</b> coconut water</li>
+        <li><b>2 oz</b> pomegranate juice</li>
+        <li><b>&frac12;</b> lemon, juiced</li>
+        <li><b>&frac14; tsp</b> Celtic sea salt</li>
+        <li><b>&frac14; tsp</b> cream of tartar</li>
+      </ul>
+    </div>
+    <div class="recipe">
+      <h2><span class="num">02</span>The Creamsicle</h2>
+      <ul>
+        <li><b>8 oz</b> orange juice</li>
+        <li><b>1&ndash;2 oz</b> coconut milk (canned)</li>
+        <li><b>1 scoop</b> collagen peptides</li>
+        <li><b>&#8539; tsp</b> Celtic sea salt</li>
+      </ul>
+    </div>
+    <div class="recipe">
+      <h2><span class="num">03</span>The Mojito</h2>
+      <ul>
+        <li><b>8 oz</b> water</li>
+        <li><b>4 oz</b> coconut water</li>
+        <li><b>1</b> lime, juiced</li>
+        <li><b>&#8539; tsp</b> Celtic sea salt</li>
+        <li><b>4</b> mint leaves, muddled</li>
+        <li><b>2</b> slices cucumber</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="how">
+    <div>
+      <h3>Instructions</h3>
+      <p>Combine all ingredients in a water bottle and shake well. Enjoy!</p>
+    </div>
+    <div>
+      <h3>Optional additions</h3>
+      <div class="chips"><span>Creatine</span><span>Collagen peptides</span><span>Tart cherry juice</span><span>Any citrus juice</span></div>
+      <p class="note">The beauty of these recipes is you can make them your own. Play around and find your favorite!</p>
+    </div>
+  </div>
+
+  <footer>
+    <span class="wordmark">Grace Brinton</span>
+    <span class="social">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      <b>@gracebrinton</b><span>&middot;</span><span>gracebrinton.com</span>
+    </span>
+  </footer>
+</section>
+
+</body>
+</html>
