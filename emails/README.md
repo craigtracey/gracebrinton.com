@@ -7,6 +7,8 @@ template → Custom HTML** whenever it changes.
 | File | Sent by |
 | --- | --- |
 | `gut-meal-plan.html` | Form #9 automation (Gut Health Meal Plan delivery) |
+| `gut-metabolism-connection.html` | Gut Health campaign step 2: "Struggling with Metabolism? Look at Your Gut." |
+| `gut-feeling-blah.html` | Gut Health campaign step 3: "Eating Healthy but Still Feeling Blah?" |
 | `hormone-guide.html` | Form #1 automation (Hormone Guide delivery) |
 | `hormone-guide-follow-up.html` | Hormone Guide nurture: "Did you get your hormone guide?" |
 | `gut-hormone-connection.html` | Hormone Guide nurture: The Gut-Hormone Connection |
